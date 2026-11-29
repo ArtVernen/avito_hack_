@@ -21,6 +21,45 @@ open -e .env
 
 На Mac проект ищет GNU g++ с номером версии в имени, например `g++-16`, и запускает Python-решения тем же интерпретатором, что и сам агент. Если GCC установлен в другом месте, укажите полный путь через `CXX` в `.env`.
 
+### Ubuntu 24.04 LTS
+
+Откройте терминал Ubuntu и установите системные пакеты:
+
+```bash
+sudo apt update
+sudo apt install -y python3.12 python3.12-venv g++ unzip nano
+```
+
+Если у вас ZIP проекта, откройте терминал **в папке с архивом** и выполните команды ниже. Подставьте имя скачанного файла, если оно отличается. Если проект уже распакован или клонирован из Git, сразу перейдите в каталог с `run_closed_eval.py`.
+
+```bash
+unzip -n "CounterTest-Qwen-Mac-Precision.zip" -d "$HOME/countertest-precision"
+cd "$HOME/countertest-precision"
+```
+
+Создайте виртуальное окружение и установите зависимости проекта от своего пользователя:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python --version
+g++ --version
+test -f .env || cp .env.example .env
+nano .env
+```
+
+В `.env` оставьте `LLM_PROVIDER=qwen` и впишите выданный ключ после `TEAM_API_KEY=`. Чтобы сохранить файл в `nano`, нажмите **Ctrl+O**, **Enter**, затем **Ctrl+X**.
+
+Проверьте один вариант через Qwen. Команда сохранит результат на компьютере и отключит отправку организаторам:
+
+```bash
+python run_closed_eval.py benchmarks/open.zip --only 2-1 --mode qwen --no-submit --output runs/ubuntu-first
+python -m json.tool runs/ubuntu-first/summary.json
+```
+
+При следующем запуске откройте терминал в каталоге проекта и выполните `source .venv/bin/activate`. Команда для собственного ZIP приведена в шаге 2.
+
 ### Windows 10/11 в Windows Terminal
 
 1. Откройте **Windows Terminal от имени администратора** с профилем **PowerShell**. Установите дистрибутив для WSL:
@@ -54,7 +93,7 @@ open -e .env
 
    Впишите ключ как описано ниже. В `nano` нажмите **Ctrl+O**, **Enter**, затем **Ctrl+X**. После выхода снова появится приглашение PowerShell.
 
-На Ubuntu 24.04 без WSL установите те же пакеты через apt, распакуйте проект и выполните команды начиная с создания .venv. На Linux и в WSL решения на Python по умолчанию выполняет `/usr/bin/python3`. Если эта команда указывает на другую версию, добавьте в `.env` абсолютный путь к Python 3.12, например `SOLUTION_PYTHON=/usr/bin/python3.12`.
+На Linux и в WSL решения на Python по умолчанию выполняет `/usr/bin/python3`. Если эта команда указывает на другую версию, добавьте в `.env` абсолютный путь к Python 3.12, например `SOLUTION_PYTHON=/usr/bin/python3.12`.
 
 ### Настройте ключ
 
