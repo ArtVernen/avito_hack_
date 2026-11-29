@@ -6,14 +6,14 @@ on:
 
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       LLM_PROVIDER: mock
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12.3"
+          python-version: "3.12"
           cache: pip
       - name: Use the selected Python for submitted solutions
         run: echo "SOLUTION_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
