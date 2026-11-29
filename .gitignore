@@ -1,0 +1,31 @@
+# Secrets and local configuration
+.env
+.env.local
+.secrets/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime state, generated tests, logs and uploads
+data/
+runs/
+*.log
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local overrides for private/final task metadata
+configs/final.json

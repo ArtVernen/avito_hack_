@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      LLM_PROVIDER: mock
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.3"
+          cache: pip
+      - name: Use the selected Python for submitted solutions
+        run: echo "SOLUTION_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+      - name: Compile Python sources
+        run: |
+          python -m compileall -q app scripts run_closed_eval.py client.py
+      - name: Runtime budget tests
+        run: python -m pytest tests/test_runtime_budget.py -q
+      - name: Focused regression tests
+        run: >-
+          python -m pytest tests/test_contest_regressions.py -q
+          -k "runner_resume_export or official_client_submission_retry or export_excludes or zip_dataset_rejects or provided_reference_prepared"
+      - name: Release regression packs
+        run: python scripts/check_release.py

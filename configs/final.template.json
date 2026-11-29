@@ -1,0 +1,4 @@
+{
+  "description": "New final dataset: fill actual task options after reading the statements. Do not reuse old online task metadata by task number. An empty tasks object lets Qwen infer specification; review constructive checkers before the CLI author-sample preflight.",
+  "tasks": {}
+}
